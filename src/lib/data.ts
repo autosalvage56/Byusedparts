@@ -7,7 +7,7 @@ export const HOURS = "Mon\u2013Sat 8AM\u20137PM EST";
 
 import engine from "@/assets/cat-engine.jpg";
 import transmission from "@/assets/cat-transmission.jpg";
-import exterior from "@/assets/cat-exterior.jpg";
+import exterior from "@/assets/products/shock-absorbers.jpg";
 
 // Product images — local assets in src/assets/products
 import imgFordExpedition from "@/assets/products/Ford-Expedition-Engine.webp";

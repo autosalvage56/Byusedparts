@@ -1,10 +1,14 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Phone, Search, ShieldCheck, Truck, Wrench, PackageCheck, Zap, Star, ArrowRight, CheckCircle2, Gauge, Cog, Sofa, Sparkles, Disc3, BatteryCharging, CircleDot, Flame, TrendingUp, Award, Headphones, Leaf, HeartHandshake, Quote } from "lucide-react";
-import heroCar from "@/assets/hero-car.jpg";
-import ctaBanner from "@/assets/cta-banner.jpg";
-import yellowCar from "@/assets/car_yellow.webp";
 import heroEngine from "@/assets/products/Ford-Expedition-Engine.webp";
+import imgTrans from "@/assets/products/6l80-Transmission.webp";
+import imgShocks from "@/assets/products/shock-absorbers.jpg";
+import imgPlugs from "@/assets/products/spark-plugs.jpg";
+import imgBattery from "@/assets/products/battery.jpg";
+import imgAir from "@/assets/products/air-filter.jpg";
+import imgCabin from "@/assets/products/cabin-filter.jpg";
+import imgCRV from "@/assets/products/Honda-CRV-Engine.webp";
 import { CATEGORIES, BRANDS, PRODUCTS, TESTIMONIALS, PHONE, PHONE_HREF, CATEGORY_FALLBACK } from "@/lib/data";
 import {
   Carousel,
@@ -43,7 +47,7 @@ function Home() {
       <FeaturedProducts />
       <CommitmentSection />
       <WhyChooseUs />
-      <PerformanceCTA />
+      <NeedPartCTA />
       <Testimonials />
     </>
   );
@@ -54,13 +58,11 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-border">
       {/* Background layers */}
       <div className="absolute inset-0">
-        <img
-          src={heroCar}
-          alt="Performance car"
-          className="h-full w-full object-cover object-right opacity-60 lg:opacity-90"
-          width={1920}
-          height={1080}
-        />
+        <div className="absolute inset-0 hidden grid-cols-3 gap-0 opacity-30 lg:grid">
+          {[imgCRV, imgTrans, imgShocks, imgPlugs, heroEngine, imgBattery].map((src, i) => (
+            <img key={i} src={src} alt="" aria-hidden className="h-full w-full object-cover" />
+          ))}
+        </div>
         {/* Diagonal red wedge accent */}
         <div
           className="absolute inset-y-0 left-0 w-full lg:w-[62%]"
@@ -109,28 +111,30 @@ function Hero() {
                     WebkitTextStroke: "2px oklch(0.58 0.22 25)",
                   }}
                 >
-                  PRECISION
+                  QUALITY
                 </span>
                 <span className="relative text-6xl sm:text-7xl lg:text-[7.5rem]">
-                  <span className="text-gradient-red">PARTS</span>
+                  <span className="text-gradient-red">USED PARTS</span>
                   <span className="absolute -bottom-1 left-0 h-1.5 w-[50%] bg-primary" />
                 </span>
               </span>
-              <span className="mt-4 flex items-center gap-3 font-display text-xl uppercase tracking-[0.35em] text-foreground/80 sm:text-2xl lg:text-3xl">
+              <span className="mt-4 flex items-center gap-3 font-display text-xl uppercase tracking-[0.18em] text-foreground/80 sm:text-xl lg:text-2xl">
                 <span className="h-px w-8 bg-primary" />
-                Built for Performance
+                Tested · Warrantied · Shipped
               </span>
             </h1>
           </div>
 
           <p className="mt-7 max-w-xl text-base text-foreground/70 sm:text-lg">
-            Tested OEM &amp; aftermarket engines, transmissions, suspension and interior
-            parts — sourced for every major brand and shipped nationwide by real
-            specialists who pick up the phone.
+            Genuine OEM engines, transmissions, batteries, filters, spark plugs and
+            suspension parts for Ford, Chevy, Honda, Toyota and more — inspected,
+            warrantied and shipped nationwide by specialists who pick up the phone.
           </p>
 
+          <PartFinder />
+
           {/* CTA cluster */}
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
             <Link
               to="/catalog"
               className="group relative flex items-center justify-center gap-2 overflow-hidden rounded-sm bg-primary px-8 py-4 font-display text-lg tracking-wider text-primary-foreground transition-all hover:bg-primary-glow red-glow"
@@ -217,13 +221,13 @@ function Hero() {
               {/* Image */}
               <div className="relative aspect-[5/4] overflow-hidden bg-secondary">
                 <img
-                  src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1100&q=80"
+                  src={heroEngine}
                   alt="Ford Expedition 5.4L V8 engine"
                   loading="eager"
-                  className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105"
+                  className="h-full w-full object-contain p-6 transition-transform duration-[1.2s] group-hover:scale-105"
                 />
                 {/* dark gradient bottom */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent" />
                 {/* Floating warranty pill */}
                 <div className="absolute right-4 top-14 flex items-center gap-2 rounded-sm border border-primary/40 bg-background/80 px-3 py-2 backdrop-blur-md">
                   <CheckCircle2 className="h-4 w-4 text-primary" />
@@ -297,17 +301,18 @@ function Hero() {
         <div className="mx-auto flex max-w-7xl items-center gap-8 overflow-hidden px-4 py-3 text-xs font-bold uppercase tracking-[0.3em] text-foreground/60 lg:px-8">
           <div className="flex gap-10 whitespace-nowrap animate-marquee">
             {[
-              "LS Swap Engines",
-              "6L80E Transmissions",
-              "Performance Turbos",
-              "Coilover Kits",
-              "Brembo Brake Sets",
-              "OEM Headlamps",
-              "Carbon Fiber Hoods",
-              "LS Swap Engines",
-              "6L80E Transmissions",
-              "Performance Turbos",
-              "Coilover Kits",
+              "Used Engines",
+              "Automatic Transmissions",
+              "Batteries",
+              "Spark Plugs",
+              "Air & Cabin Filters",
+              "Shocks & Struts",
+              "Alternators & Starters",
+              "Free Fitment Check",
+              "Used Engines",
+              "Automatic Transmissions",
+              "Batteries",
+              "Spark Plugs",
             ].map((item, i) => (
               <span key={i} className="flex items-center gap-3">
                 {item}
@@ -321,24 +326,64 @@ function Hero() {
   );
 }
 
+function PartFinder() {
+  const navigate = useNavigate();
+  const [make, setMake] = useState("");
+  const [cat, setCat] = useState("");
+  const sel =
+    "h-12 w-full rounded-sm border border-border bg-background/70 px-3 text-sm text-foreground backdrop-blur-md focus:border-primary focus:outline-none";
+  return (
+    <form
+      className="mt-8 max-w-2xl rounded-sm border border-primary/30 bg-card/70 p-4 backdrop-blur-md"
+      onSubmit={(e) => {
+        e.preventDefault();
+        navigate({ to: "/catalog", search: { make: make || undefined, category: cat || undefined } });
+      }}
+    >
+      <div className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-primary">
+        <Search className="h-3.5 w-3.5" /> Find your part
+      </div>
+      <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+        <select aria-label="Vehicle make" value={make} onChange={(e) => setMake(e.target.value)} className={sel}>
+          <option value="">Any vehicle make</option>
+          {BRANDS.map((b) => (
+            <option key={b} value={b}>{b}</option>
+          ))}
+        </select>
+        <select aria-label="Part type" value={cat} onChange={(e) => setCat(e.target.value)} className={sel}>
+          <option value="">All part types</option>
+          {CATEGORIES.map((c) => (
+            <option key={c.slug} value={c.slug}>{c.name}</option>
+          ))}
+        </select>
+        <button type="submit" className="h-12 rounded-sm bg-primary px-6 font-display tracking-wider text-primary-foreground hover:bg-primary-glow">
+          SEARCH
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function BrandsStrip() {
   return (
     <section className="border-y border-border bg-card/40 py-12">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="mb-8 text-center">
           <div className="text-xs font-bold uppercase tracking-[0.4em] text-primary">Brands We Support</div>
-          <h2 className="mt-2 font-display text-3xl tracking-wider">10+ MAJOR MANUFACTURERS</h2>
+          <h2 className="mt-2 font-display text-3xl tracking-wider">SHOP PARTS BY VEHICLE MAKE</h2>
         </div>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
           {BRANDS.map((brand) => (
-            <div
+            <Link
               key={brand}
+              to="/catalog"
+              search={{ make: brand }}
               className="group flex h-20 items-center justify-center rounded-sm border border-border bg-background/40 transition-all hover:border-primary hover:bg-primary/5 hover:red-glow"
             >
               <span className="font-display text-2xl tracking-wider text-foreground/60 transition-colors group-hover:text-primary">
                 {brand.toUpperCase()}
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
@@ -375,15 +420,15 @@ function CategoriesSection() {
               </div>
             </div>
             <h2 className="mt-3 font-display text-4xl tracking-wider sm:text-6xl">
-              PERFORMANCE PARTS
+              QUALITY AUTO PARTS
               <br />
-              FOR <span className="text-gradient-red">EVERY BUILD</span>
+              FOR <span className="text-gradient-red">EVERY VEHICLE</span>
             </h2>
           </div>
           <div className="md:col-span-5 md:text-right">
             <p className="text-sm text-muted-foreground">
               Three specialized departments. Tested, catalogued and ready to
-              ship — from crate engines to forged wheel sets.
+              ship — from complete engines and transmissions to batteries, filters and suspension.
             </p>
             <Link
               to="/catalog"
@@ -551,7 +596,7 @@ function FeaturedProducts() {
               </span>
             </div>
             <h2 className="mt-3 font-display text-5xl tracking-wider sm:text-7xl">
-              SHOP THE <span className="text-gradient-red">CHARTS.</span>
+              BEST-SELLING <span className="text-gradient-red">PARTS.</span>
             </h2>
             <p className="mt-3 max-w-md text-sm text-muted-foreground">
               Our top-moving inventory — ranked by sales velocity and refreshed weekly across every category.
@@ -600,7 +645,7 @@ function FeaturedProducts() {
                 {activeCat?.name?.toUpperCase()} — TOP {items.length}
               </div>
               <div className="text-[10px] uppercase tracking-widest opacity-80">
-                Ranked by performance · Updated weekly
+                Ranked by sales · Updated weekly
               </div>
             </div>
           </div>
@@ -816,8 +861,8 @@ function CommitmentSection() {
             <span className="h-px w-8 bg-primary" />
           </div>
           <h2 className="mt-4 font-display text-4xl leading-[0.95] tracking-wider sm:text-6xl lg:text-7xl">
-            COMMITMENT TO{" "}
-            <span className="text-gradient-red">EXCELLENCE</span>
+            QUALITY PARTS,{" "}
+            <span className="text-gradient-red">HONEST SERVICE</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm text-foreground/65 sm:text-base">
             We deliver premium-quality auto parts with unmatched reliability and customer service — built around the standards real workshops actually need.
@@ -853,13 +898,14 @@ function CommitmentSection() {
               <div className="absolute right-0 top-0 h-10 w-10 border-r-2 border-t-2 border-primary/60" />
               <div className="absolute bottom-0 left-0 h-10 w-10 border-b-2 border-l-2 border-primary/60" />
               <div className="absolute bottom-0 right-0 h-10 w-10 border-b-2 border-r-2 border-primary/60" />
-              {/* Car */}
-              <img
-                src={yellowCar}
-                alt="Premium auto parts"
-                loading="lazy"
-                className="relative h-full w-full object-contain drop-shadow-[0_20px_40px_oklch(0.58_0.22_25/0.35)]"
-              />
+              {/* Parts collage */}
+              <div className="absolute inset-5 grid grid-cols-2 grid-rows-2 gap-3">
+                {[imgTrans, imgShocks, imgBattery, imgPlugs].map((src, i) => (
+                  <div key={i} className="overflow-hidden rounded-sm border border-primary/30 bg-secondary">
+                    <img src={src} alt="Tested used auto part" loading="lazy" className="h-full w-full object-cover" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -1078,11 +1124,15 @@ function WhyChooseUs() {
   );
 }
 
-function PerformanceCTA() {
+function NeedPartCTA() {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0">
-        <img src={ctaBanner} alt="" loading="lazy" className="h-full w-full object-cover" width={1920} height={800} />
+        <div className="grid h-full w-full grid-cols-3 opacity-50">
+          {[imgCRV, imgAir, imgCabin].map((src, i) => (
+            <img key={i} src={src} alt="" aria-hidden loading="lazy" className="h-full w-full object-cover" />
+          ))}
+        </div>
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/30" />
       </div>
       <div className="relative mx-auto max-w-7xl px-4 py-24 lg:px-8 lg:py-32">

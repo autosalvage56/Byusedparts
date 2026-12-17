@@ -3,7 +3,7 @@ import { z } from "zod";
 import { CATEGORIES, PRODUCTS } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 
-const search = z.object({ category: z.string().optional() });
+const search = z.object({ category: z.string().optional(), make: z.string().optional() });
 
 export const Route = createFileRoute("/catalog")({
   validateSearch: search,
@@ -19,8 +19,12 @@ export const Route = createFileRoute("/catalog")({
 });
 
 function Catalog() {
-  const { category } = Route.useSearch();
-  const filtered = category ? PRODUCTS.filter((p) => p.category === category) : PRODUCTS;
+  const { category, make } = Route.useSearch();
+  const filtered = PRODUCTS.filter(
+    (p) =>
+      (!category || p.category === category) &&
+      (!make || `${p.title} ${p.compatibility}`.toLowerCase().includes(make.toLowerCase())),
+  );
   const activeCat = CATEGORIES.find((c) => c.slug === category);
 
   return (
@@ -29,7 +33,7 @@ function Catalog() {
         <div className="mb-10">
           <div className="text-xs font-bold uppercase tracking-[0.4em] text-primary">Catalog</div>
           <h1 className="mt-2 font-display text-4xl tracking-wider sm:text-6xl">
-            {activeCat ? activeCat.name.toUpperCase() : "ALL PARTS"}
+            {((make ? `${make} ` : "") + (activeCat ? activeCat.name : "All Parts")).toUpperCase()}
           </h1>
         </div>
 
