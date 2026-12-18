@@ -1,13 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Phone, Search, ShieldCheck, Truck, Wrench, PackageCheck, Zap, Star, ArrowRight, CheckCircle2, Gauge, Cog, Sofa, Sparkles, Disc3, BatteryCharging, CircleDot, Flame, TrendingUp, Award, Headphones, Leaf, HeartHandshake, Quote } from "lucide-react";
+import heroBg from "@/assets/hero-engine-bay.jpg";
+import ctaBg from "@/assets/cta-mechanic.jpg";
 import heroEngine from "@/assets/products/Ford-Expedition-Engine.webp";
 import imgTrans from "@/assets/products/6l80-Transmission.webp";
 import imgShocks from "@/assets/products/shock-absorbers.jpg";
 import imgPlugs from "@/assets/products/spark-plugs.jpg";
 import imgBattery from "@/assets/products/battery.jpg";
-import imgAir from "@/assets/products/air-filter.jpg";
-import imgCabin from "@/assets/products/cabin-filter.jpg";
 import imgCRV from "@/assets/products/Honda-CRV-Engine.webp";
 import { CATEGORIES, BRANDS, PRODUCTS, TESTIMONIALS, PHONE, PHONE_HREF, CATEGORY_FALLBACK } from "@/lib/data";
 import {
@@ -58,11 +58,7 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-border">
       {/* Background layers */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 hidden grid-cols-3 gap-0 opacity-30 lg:grid">
-          {[imgCRV, imgTrans, imgShocks, imgPlugs, heroEngine, imgBattery].map((src, i) => (
-            <img key={i} src={src} alt="" aria-hidden className="h-full w-full object-cover" />
-          ))}
-        </div>
+        <img src={heroBg} alt="Close-up of a car engine with belts and pulleys" className="h-full w-full object-cover object-right opacity-60 lg:opacity-80" width={1920} height={1280} />
         {/* Diagonal red wedge accent */}
         <div
           className="absolute inset-y-0 left-0 w-full lg:w-[62%]"
@@ -1128,11 +1124,7 @@ function NeedPartCTA() {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0">
-        <div className="grid h-full w-full grid-cols-3 opacity-50">
-          {[imgCRV, imgAir, imgCabin].map((src, i) => (
-            <img key={i} src={src} alt="" aria-hidden loading="lazy" className="h-full w-full object-cover" />
-          ))}
-        </div>
+        <img src={ctaBg} alt="" aria-hidden loading="lazy" className="h-full w-full object-cover object-center" width={1920} height={1280} />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/30" />
       </div>
       <div className="relative mx-auto max-w-7xl px-4 py-24 lg:px-8 lg:py-32">
