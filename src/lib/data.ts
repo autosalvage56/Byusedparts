@@ -1,5 +1,5 @@
-export const PHONE = "(888) 244-8935";
-export const PHONE_HREF = "tel:+18882448935";
+export const PHONE = "(866) 821-9646";
+export const PHONE_HREF = "tel:+18668219646";
 export const EMAIL = "parts@byusedparts.com";
 export const EMAIL_HREF = "mailto:parts@byusedparts.com";
 export const ADDRESS = "4820 Industrial Blvd, Detroit, MI 48201";
