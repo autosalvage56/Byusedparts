@@ -99,7 +99,11 @@ function ContactPage() {
               </div>
             ) : (
               <form
-                onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  (window as any).gtag?.("event", "conversion", { send_to: "AW-18648822801/3AeqCM_xp9IdEJHoubxF" });
+                  setSubmitted(true);
+                }}
                 className="mt-6 space-y-4"
               >
                 <div className="grid gap-4 sm:grid-cols-2">
